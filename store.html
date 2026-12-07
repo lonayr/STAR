@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المتجر | تلسكوب العراق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+  <div class="galaxy-backdrop" aria-hidden="true">
+    <div class="galaxy-arm-layer" id="galaxy-arm-layer"></div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="تلسكوب العراق">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title" data-brand-name>تلسكوب العراق</span>
+      </a>
+
+      <div class="header-nav-wrap">
+        <nav aria-label="التنقل الرئيسي">
+          <ul id="primary-nav" class="primary-nav">
+            <li><a href="index.html#tour" class="nav-link" data-i18n="navPlanets">الكواكب</a></li>
+            <li><a href="store.html" class="nav-link nav-link-store is-active" data-i18n="navStore">المتجر</a></li>
+            <li><a href="index.html#gallery" class="nav-link" data-i18n="navGallery">المعرض</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="lang-toggle" class="lang-btn">EN</button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            data-i18n="menuToggle"
+          >القائمة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="store-hero">
+      <div class="container">
+        <div class="store-hero-inner">
+          <div>
+            <span class="eyebrow" data-i18n="storeEyebrow">معدات الرصد الفلكي</span>
+            <h1 class="store-title" data-i18n="storeTitle">متجر تلسكوب العراق</h1>
+            <p class="store-subtitle" data-i18n="storeSubtitle">
+              أدوات ومعدات منتقاة ومختبرة ميدانياً من قبل فريق الرصد. اضغط على أي بطاقة لتدويرها وعرض المواصفات الكاملة.
+            </p>
+          </div>
+          <a href="index.html" class="btn btn-outline btn-sm" data-i18n="navHome">الرئيسية</a>
+        </div>
+
+        <div id="store-filters" class="store-filters" role="group" aria-label="تصفية المنتجات">
+          <!-- Category filter buttons rendered by store.js -->
+        </div>
+      </div>
+    </section>
+
+    <section class="store-grid-section">
+      <div class="container">
+        <div id="store-grid" class="store-grid">
+          <!-- 3D flip product cards rendered by store.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title" data-i18n="storeModalTitle" style="font-size:1.35rem;">استفسار عن المنتج</h2>
+        <button type="button" id="modal-close-btn" class="btn btn-outline btn-sm" data-i18n="storeModalClose">إغلاق</button>
+      </div>
+      <div id="modal-summary" class="modal-summary-box"></div>
+      <p class="modal-note" data-i18n="storeModalNote">
+        يمكنك تأكيد الطلب أو الاستفسار عن التوصيل لجميع المحافظات عبر مراسلتنا مباشرة على صفحة الفيسبوك أو نسخ ملخص الطلب.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="modal-copy-btn" class="btn btn-primary btn-sm" data-i18n="storeCopyOrder">نسخ تفاصيل الطلب</button>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-fb-link data-i18n="storeOpenFb">مراسلة عبر فيسبوك</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footerRights">تلسكوب العراق — رصد فلكي عربي</p>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link" data-i18n="navHome">الرئيسية</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-link" data-fb-link data-i18n="footerFacebook">تابعنا على فيسبوك</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

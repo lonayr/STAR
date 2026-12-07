@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | تلسكوب العراق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="galaxy-backdrop" aria-hidden="true">
+    <div class="galaxy-arm-layer" id="galaxy-arm-layer"></div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="تلسكوب العراق">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title" data-brand-name>تلسكوب العراق</span>
+      </a>
+
+      <div class="header-nav-wrap">
+        <nav aria-label="التنقل الرئيسي">
+          <ul id="primary-nav" class="primary-nav">
+            <li><a href="index.html#tour" class="nav-link" data-i18n="navPlanets">الكواكب</a></li>
+            <li><a href="store.html" class="nav-link nav-link-store" data-i18n="navStore">المتجر</a></li>
+            <li><a href="index.html#gallery" class="nav-link" data-i18n="navGallery">المعرض</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="lang-toggle" class="lang-btn">EN</button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            data-i18n="menuToggle"
+          >القائمة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Gate -->
+    <section id="admin-login-gate" class="admin-login-gate">
+      <div class="admin-login-card">
+        <span class="eyebrow" id="login-eyebrow">وصول مخصص للمشرف</span>
+        <h1 class="admin-login-title" id="login-title">دخول لوحة التحكم</h1>
+        <p class="admin-login-sub" id="login-sub">أدخل الرمز السري وكلمة المرور لإدارة محتوى الصفحة الأولى والمتجر.</p>
+
+        <div id="login-error" class="admin-login-error" role="alert"></div>
+
+        <form id="admin-login-form">
+          <div class="form-field">
+            <label class="form-label" for="login-code" id="lbl-login-code">الرمز السري (Access Code)</label>
+            <input type="text" id="login-code" class="form-input" autocomplete="username" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="login-pass" id="lbl-login-pass">كلمة المرور (Password)</label>
+            <input type="password" id="login-pass" class="form-input" autocomplete="current-password" required>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="login-submit-btn">دخول للوحة التحكم</button>
+            <a href="index.html" class="btn btn-outline btn-sm" data-i18n="navHome">الرئيسية</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div id="admin-protected-wrap" class="admin-protected-wrap" hidden>
+    <section class="admin-header-band">
+      <div class="container">
+        <div class="admin-header-row">
+          <div>
+            <span class="eyebrow" data-i18n="adminEyebrow">إدارة المحتوى المباشرة</span>
+            <h1 class="admin-title" data-i18n="adminTitle">لوحة تحكم تلسكوب العراق</h1>
+            <p class="admin-subtitle" data-i18n="adminSubtitle">
+              تحكم بالصفحة الأولى، أضف صوراً رصدية جديدة فوراً، وأدر منتجات المتجر. تُحفظ التغييرات محلياً وتنعكس مباشرة على الموقع.
+            </p>
+          </div>
+          <div class="admin-quick-links">
+            <a href="index.html" class="btn btn-outline btn-sm" data-i18n="adminPreviewHome">معاينة الصفحة الأولى</a>
+            <a href="store.html" class="btn btn-primary btn-sm" data-i18n="adminPreviewStore">معاينة المتجر</a>
+            <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm">قفل اللوحة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-workspace">
+      <div class="container">
+        <div class="admin-tabs" role="tablist" aria-label="أقسام لوحة التحكم">
+          <button type="button" role="tab" aria-selected="true" class="admin-tab-btn is-active" data-tab="gallery" data-i18n="adminTabGallery">المعرض والصور الرصدية</button>
+          <button type="button" role="tab" aria-selected="false" class="admin-tab-btn" data-tab="store" data-i18n="adminTabStore">إدارة المتجر</button>
+          <button type="button" role="tab" aria-selected="false" class="admin-tab-btn" data-tab="home" data-i18n="adminTabHome">إعدادات الصفحة الأولى</button>
+          <button type="button" role="tab" aria-selected="false" class="admin-tab-btn" data-tab="backup" data-i18n="adminTabBackup">النسخ الاحتياطي والاستعادة</button>
+        </div>
+
+        <!-- TAB 1: Gallery & Astrophotography Observations -->
+        <div id="panel-gallery" class="admin-panel is-active" role="tabpanel">
+          <div class="admin-grid-2">
+            <div class="panel-card">
+              <h2 class="panel-card-title" id="obs-form-heading">إضافة رصد فلكي جديد للصفحة الأولى</h2>
+              <form id="obs-form">
+                <input type="hidden" id="obs-edit-id" value="">
+
+                <div class="form-field">
+                  <label class="form-label" for="obs-file" id="lbl-obs-upload">صورة الرصد (رفع من الجهاز أو رابط)</label>
+                  <div class="upload-box">
+                    <input type="file" id="obs-file" accept="image/*" class="form-input">
+                    <input type="text" id="obs-url" class="form-input" placeholder="https://... أو ارفع صورة من الأعلى" value="assets/gallery/moon.jpg">
+                    <img id="obs-preview" class="upload-preview" src="assets/gallery/moon.jpg" alt="معاينة الصورة">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="obs-title-ar" id="lbl-obs-title-ar">عنوان الصورة (عربي)</label>
+                    <input type="text" id="obs-title-ar" class="form-input" placeholder="مثال: رصد القمر اليوم" required>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="obs-title-en" id="lbl-obs-title-en">Title (English)</label>
+                    <input type="text" id="obs-title-en" class="form-input" placeholder="e.g., Tonight's Moon Observation">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="obs-desc-ar" id="lbl-obs-desc-ar">وصف الرصد (عربي)</label>
+                    <textarea id="obs-desc-ar" class="form-textarea" placeholder="تفاصيل الليلة والفوهات أو السديم..." required></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="obs-desc-en" id="lbl-obs-desc-en">Description (English)</label>
+                    <textarea id="obs-desc-en" class="form-textarea" placeholder="Observation details..."></textarea>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="obs-meta-ar" id="lbl-obs-meta-ar">المعدات والمكان (عربي)</label>
+                    <input type="text" id="obs-meta-ar" class="form-input" placeholder="نيوتوني 8 بوصة • بغداد">
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="obs-meta-en" id="lbl-obs-meta-en">Gear & Location (English)</label>
+                    <input type="text" id="obs-meta-en" class="form-input" placeholder="8-inch Newtonian • Baghdad">
+                  </div>
+                </div>
+
+                <label class="form-checkbox-row">
+                  <input type="checkbox" id="obs-is-sample">
+                  <span id="lbl-obs-sample">عرض وسم "نموذج" (أزل التحديد للصور الرصدية الحقيقية)</span>
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-sm" id="obs-submit-btn">نشر في الصفحة الأولى</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="obs-cancel-btn" style="display:none;">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-card-title" id="obs-list-heading">الصور المنشورة في معرض الصفحة الأولى</h2>
+              <div id="obs-managed-list" class="managed-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Store Products -->
+        <div id="panel-store" class="admin-panel" role="tabpanel">
+          <div class="admin-grid-2">
+            <div class="panel-card">
+              <h2 class="panel-card-title" id="prod-form-heading">إضافة منتج جديد للمتجر</h2>
+              <form id="prod-form">
+                <input type="hidden" id="prod-edit-id" value="">
+
+                <div class="form-field">
+                  <label class="form-label" for="prod-file" id="lbl-prod-upload">صورة المنتج (رفع من الجهاز أو رابط)</label>
+                  <div class="upload-box">
+                    <input type="file" id="prod-file" accept="image/*" class="form-input">
+                    <input type="text" id="prod-url" class="form-input" placeholder="https://... أو ارفع صورة" value="assets/product-telescope.svg">
+                    <img id="prod-preview" class="upload-preview" src="assets/product-telescope.svg" alt="معاينة المنتج">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="prod-name-ar" id="lbl-prod-name-ar">اسم المنتج (عربي)</label>
+                    <input type="text" id="prod-name-ar" class="form-input" required>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prod-name-en" id="lbl-prod-name-en">Product Name (English)</label>
+                    <input type="text" id="prod-name-en" class="form-input">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="prod-cat-ar" id="lbl-prod-cat-ar">الفئة (عربي)</label>
+                    <input type="text" id="prod-cat-ar" class="form-input" placeholder="تلسكوبات / عدسات عينية..." required>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prod-cat-en" id="lbl-prod-cat-en">Category (English)</label>
+                    <input type="text" id="prod-cat-en" class="form-input" placeholder="Telescopes / Eyepieces">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="prod-price-ar" id="lbl-prod-price-ar">السعر (بالعربي / د.ع)</label>
+                    <input type="text" id="prod-price-ar" class="form-input" placeholder="450,000 د.ع" required>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prod-price-en" id="lbl-prod-price-en">Price (English / USD)</label>
+                    <input type="text" id="prod-price-en" class="form-input" placeholder="$345">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="prod-sum-ar" id="lbl-prod-sum-ar">وصف مختصر (واجهة البطاقة - عربي)</label>
+                    <textarea id="prod-sum-ar" class="form-textarea" required></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prod-sum-en" id="lbl-prod-sum-en">Short Summary (Front - English)</label>
+                    <textarea id="prod-sum-en" class="form-textarea"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="prod-spec-ar" id="lbl-prod-spec-ar">المواصفات الكاملة (خلف البطاقة - عربي)</label>
+                    <textarea id="prod-spec-ar" class="form-textarea" required></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="prod-spec-en" id="lbl-prod-spec-en">Full Specs (Back of Card - English)</label>
+                    <textarea id="prod-spec-en" class="form-textarea"></textarea>
+                  </div>
+                </div>
+
+                <label class="form-checkbox-row">
+                  <input type="checkbox" id="prod-instock" checked>
+                  <span id="lbl-prod-instock">متوفر حالياً في المتجر</span>
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-sm" id="prod-submit-btn">حفظ المنتج في المتجر</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="prod-cancel-btn" style="display:none;">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-card-title" id="prod-list-heading">منتجات المتجر الحالية</h2>
+              <div id="prod-managed-list" class="managed-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Homepage Settings -->
+        <div id="panel-home" class="admin-panel" role="tabpanel">
+          <div class="panel-card">
+            <h2 class="panel-card-title" id="home-form-heading">تخصيص نصوص وروابط الصفحة الأولى</h2>
+            <form id="home-settings-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="cfg-brand-ar">اسم الموقع (عربي)</label>
+                  <input type="text" id="cfg-brand-ar" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-brand-en">Brand Name (English)</label>
+                  <input type="text" id="cfg-brand-en" class="form-input" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-eyebrow-ar">الشعار التعريفي الصغير (عربي)</label>
+                  <input type="text" id="cfg-eyebrow-ar" class="form-input">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-eyebrow-en">Hero Eyebrow (English)</label>
+                  <input type="text" id="cfg-eyebrow-en" class="form-input">
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-title-ar">العنوان الرئيسي (عربي)</label>
+                  <input type="text" id="cfg-title-ar" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-title-en">Hero Headline (English)</label>
+                  <input type="text" id="cfg-title-en" class="form-input" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-sub-ar">الجملة التعريفية (عربي)</label>
+                  <textarea id="cfg-sub-ar" class="form-textarea" required></textarea>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-sub-en">Hero Subtitle (English)</label>
+                  <textarea id="cfg-sub-en" class="form-textarea" required></textarea>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-cta-ar">نص زر البداية (عربي)</label>
+                  <input type="text" id="cfg-cta-ar" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-cta-en">Hero CTA Button (English)</label>
+                  <input type="text" id="cfg-cta-en" class="form-input" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-tour-ar">عنوان قسم الجولة (عربي)</label>
+                  <input type="text" id="cfg-tour-ar" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-tour-en">Tour Heading (English)</label>
+                  <input type="text" id="cfg-tour-en" class="form-input" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-gal-ar">عنوان المعرض (عربي)</label>
+                  <input type="text" id="cfg-gal-ar" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-gal-en">Gallery Heading (English)</label>
+                  <input type="text" id="cfg-gal-en" class="form-input" required>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="cfg-galsub-ar">وصف المعرض (عربي)</label>
+                  <textarea id="cfg-galsub-ar" class="form-textarea"></textarea>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-galsub-en">Gallery Subtitle (English)</label>
+                  <textarea id="cfg-galsub-en" class="form-textarea"></textarea>
+                </div>
+
+                <div class="form-field is-full">
+                  <label class="form-label" for="cfg-fb">رابط صفحة الفيسبوك (Facebook URL)</label>
+                  <input type="url" id="cfg-fb" class="form-input" placeholder="https://www.facebook.com/..." required>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm" id="home-save-btn">حفظ إعدادات الصفحة الأولى</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 4: Backup, Security & Reset -->
+        <div id="panel-backup" class="admin-panel" role="tabpanel">
+          <div class="admin-grid-2">
+            <div class="panel-card backup-box">
+              <h2 class="panel-card-title" id="backup-heading">النسخ الاحتياطي واستعادة البيانات</h2>
+              <div class="storage-meter" id="storage-meter"></div>
+              <div class="form-actions">
+                <button type="button" id="export-json-btn" class="btn btn-primary btn-sm">تصدير نسخة احتياطية (JSON)</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  <span id="import-label">استيراد نسخة احتياطية</span>
+                  <input type="file" id="import-json-input" accept="application/json" style="display:none;">
+                </label>
+                <button type="button" id="reset-all-btn" class="btn btn-danger btn-sm">استعادة الإعدادات الافتراضية</button>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h2 class="panel-card-title" id="security-heading">تغيير الرمز السري وكلمة المرور</h2>
+              <form id="security-form">
+                <div class="form-field">
+                  <label class="form-label" for="sec-new-code" id="lbl-sec-code">الرمز السري الجديد</label>
+                  <input type="text" id="sec-new-code" class="form-input" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sec-new-pass" id="lbl-sec-pass">كلمة المرور الجديدة</label>
+                  <input type="password" id="sec-new-pass" class="form-input" minlength="6" required>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-sm" id="sec-save-btn">تحديث بيانات الدخول</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footerRights">تلسكوب العراق — رصد فلكي عربي</p>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link" data-i18n="navHome">الرئيسية</a>
+        <a href="store.html" class="footer-link" data-i18n="navStore">المتجر</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-link" data-fb-link data-i18n="footerFacebook">تابعنا على فيسبوك</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

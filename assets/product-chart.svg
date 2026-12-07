@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <defs>
+    <radialGradient id="cbg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#0f172b"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#cbg)"/>
+  <circle cx="300" cy="210" r="142" fill="#0b1224" stroke="#d49b54" stroke-width="4"/>
+  <circle cx="300" cy="210" r="118" fill="none" stroke="rgba(212,155,84,0.3)" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="300" cy="210" r="68" fill="none" stroke="rgba(212,155,84,0.25)" stroke-width="1"/>
+  <polyline points="225,220 265,180 310,200 355,155 375,215" fill="none" stroke="#d49b54" stroke-width="1.5" opacity="0.7"/>
+  <g fill="#fff">
+    <circle cx="225" cy="220" r="3"/>
+    <circle cx="265" cy="180" r="3.5"/>
+    <circle cx="310" cy="200" r="3"/>
+    <circle cx="355" cy="155" r="4" fill="#ffd99a"/>
+    <circle cx="375" cy="215" r="2.8"/>
+    <circle cx="275" cy="275" r="2.5"/>
+    <circle cx="330" cy="260" r="2.2"/>
+  </g>
+</svg>

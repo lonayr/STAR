@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+  <defs>
+    <radialGradient id="sbg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0b1121"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <radialGradient id="jupShade" cx="35%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="rgba(255,245,228,0.18)"/>
+      <stop offset="60%" stop-color="rgba(0,0,0,0.08)"/>
+      <stop offset="100%" stop-color="rgba(4,6,12,0.86)"/>
+    </radialGradient>
+    <clipPath id="jclip"><circle cx="400" cy="280" r="135"/></clipPath>
+  </defs>
+  <rect width="800" height="560" fill="url(#sbg)"/>
+  <g clip-path="url(#jclip)">
+    <rect x="250" y="135" width="300" height="290" fill="#d9be98"/>
+    <rect x="250" y="175" width="300" height="24" fill="#a86d48"/>
+    <rect x="250" y="215" width="300" height="18" fill="#ebd6b7"/>
+    <rect x="250" y="248" width="300" height="32" fill="#b87449"/>
+    <rect x="250" y="295" width="300" height="22" fill="#e6cfa9"/>
+    <rect x="250" y="330" width="300" height="26" fill="#8f6347"/>
+    <ellipse cx="435" cy="308" rx="28" ry="15" fill="#c2593b"/>
+    <circle cx="400" cy="280" r="135" fill="url(#jupShade)"/>
+  </g>
+  <circle cx="160" cy="280" r="4" fill="#e8d6b3"/>
+  <circle cx="220" cy="280" r="3.2" fill="#c7d5e8"/>
+  <circle cx="605" cy="280" r="4.5" fill="#f0d9a8"/>
+  <circle cx="675" cy="280" r="3" fill="#b4bfce"/>
+</svg>

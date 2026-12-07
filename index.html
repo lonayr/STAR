@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تلسكوب العراق | Iraq Telescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/planets.css">
+</head>
+<body>
+  <div class="galaxy-backdrop" aria-hidden="true">
+    <div class="galaxy-arm-layer" id="galaxy-arm-layer"></div>
+  </div>
+  <!-- 1) Fixed Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="تلسكوب العراق">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title" data-brand-name>تلسكوب العراق</span>
+      </a>
+
+      <div class="header-nav-wrap">
+        <nav aria-label="التنقل الرئيسي">
+          <ul id="primary-nav" class="primary-nav">
+            <li><a href="#tour" class="nav-link" data-i18n="navPlanets">الكواكب</a></li>
+            <li><a href="store.html" class="nav-link nav-link-store" data-i18n="navStore">المتجر</a></li>
+            <li><a href="#gallery" class="nav-link" data-i18n="navGallery">المعرض</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="lang-toggle" class="lang-btn">EN</button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            data-i18n="menuToggle"
+          >القائمة</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2) Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow" id="hero-eyebrow">مرصد الرصد الفلكي العراقي</span>
+          <h1 class="hero-title" id="hero-title">نوافذ هادئة على أعماق السماء</h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            صور فلكية حقيقية يلتقطها فريق رصد عراقي من صحارى السماوة وهضاب نينوى، حيث يصفو الأفق وتنكشف تفاصيل الكواكب والسدم.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#tour" class="btn btn-primary" id="hero-cta">ابدأ الجولة</a>
+            <a href="#gallery" class="btn btn-outline" data-i18n="navGallery">المعرض</a>
+          </div>
+        </div>
+
+        <div id="hero-solar-stage" class="hero-solar-stage" aria-label="الشمس والكواكب الثمانية">
+          <div class="hero-alignment-axis" aria-hidden="true"></div>
+          <span class="hero-alignment-label" data-i18n="heroAlignedLabel">مدار الاصطفاف</span>
+          <div id="hero-planets-row" class="hero-planets-row"></div>
+          <p class="hero-scroll-hint" data-i18n="heroAlignHint">مرر للأسفل لاصطفاف الكواكب</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Scroll-Driven Tour Section -->
+    <section id="tour" class="tour-section" aria-label="جولة الكواكب">
+      <div class="tour-sticky">
+        <div class="container" style="display:flex; flex-direction:column; flex:1; justify-content:space-between; gap:16px;">
+          <div class="tour-topbar">
+            <div>
+              <span class="eyebrow" data-i18n="tourBadge" style="margin-bottom:4px;">جولة كوكبية</span>
+              <h2 class="tour-heading" id="tour-heading">جولة في النظام الشمسي</h2>
+            </div>
+            <div class="tour-progress-counter" id="tour-counter" aria-live="polite">01 / 08</div>
+          </div>
+
+          <div class="tour-stage">
+            <div class="tour-planet-showcase" id="tour-planet-showcase">
+              <!-- Active realistic CSS planet rendered here by main.js -->
+            </div>
+
+            <div class="tour-details-perspective">
+              <article class="tour-details-panel" id="tour-details-panel" aria-live="polite">
+              <span class="planet-type-pill" id="detail-type">كوكب صخري</span>
+              <div class="planet-names-row">
+                <h3 class="planet-name-primary" id="detail-name-primary">عطارد</h3>
+                <span class="planet-name-secondary" id="detail-name-secondary">Mercury</span>
+              </div>
+              <p class="planet-desc" id="detail-desc"></p>
+
+              <div class="planet-stats-grid">
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statDiameter">القطر</span>
+                  <span class="stat-value" id="stat-diameter">—</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statDay">طول اليوم</span>
+                  <span class="stat-value" id="stat-day">—</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statYear">طول السنة</span>
+                  <span class="stat-value" id="stat-year">—</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statMoons">عدد الأقمار</span>
+                  <span class="stat-value" id="stat-moons">—</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statTemp">متوسط الحرارة</span>
+                  <span class="stat-value" id="stat-temp">—</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-label" data-i18n="statDist">البعد عن الشمس</span>
+                  <span class="stat-value" id="stat-dist">—</span>
+                </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <nav class="tour-planet-nav" id="tour-planet-nav" aria-label="التنقل بين الكواكب الثمانية">
+            <!-- 8 planet buttons rendered by main.js -->
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Gallery Section (Scroll-Snap) -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow" data-i18n="navGallery">المعرض</span>
+            <h2 class="section-title" id="gallery-heading">معرض الرصد الفلكي</h2>
+            <p class="section-subtitle" id="gallery-subtitle">
+              لقطات رصدية مختارة عبر تلسكوبات الفريق الميدانية، قابلة للتحديث المستمر مع كل ليلة رصد جديدة.
+            </p>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" id="gallery-prev" class="gallery-nav-btn" data-i18n="prevSlide">السابق</button>
+            <button type="button" id="gallery-next" class="gallery-nav-btn" data-i18n="nextSlide">التالي</button>
+          </div>
+        </div>
+
+        <div id="gallery-track" class="gallery-track" tabindex="0" aria-label="شريط صور المعرض الفلكي">
+          <!-- Gallery cards rendered by main.js -->
+        </div>
+        <p class="gallery-hint" data-i18n="galleryKeyboardHint">استخدم أزرار التوجيه أو أسهم لوحة المفاتيح للتنقل</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5) Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footerRights">تلسكوب العراق — رصد فلكي عربي</p>
+      <div class="footer-links">
+        <a href="store.html" class="footer-link" data-i18n="navStore">المتجر</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="footer-link" data-fb-link data-i18n="footerFacebook">تابعنا على فيسبوك</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

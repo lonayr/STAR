@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#111a30"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <linearGradient id="tube" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e5e9f0"/>
+      <stop offset="50%" stop-color="#9aa3b2"/>
+      <stop offset="100%" stop-color="#4e5563"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ecc07b"/>
+      <stop offset="50%" stop-color="#c88a4b"/>
+      <stop offset="100%" stop-color="#7c4f24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#pbg)"/>
+  <circle cx="90" cy="70" r="1.4" fill="#fff" opacity="0.5"/>
+  <circle cx="510" cy="95" r="1.5" fill="#d49b54" opacity="0.6"/>
+  <circle cx="480" cy="340" r="1.2" fill="#fff" opacity="0.4"/>
+  <!-- Tripod -->
+  <g stroke="#6a7280" stroke-width="7" stroke-linecap="round">
+    <line x1="300" y1="220" x2="215" y2="375"/>
+    <line x1="300" y1="220" x2="300" y2="380"/>
+    <line x1="300" y1="220" x2="385" y2="375"/>
+  </g>
+  <rect x="278" y="195" width="44" height="30" rx="5" fill="#1d2433" stroke="#d49b54" stroke-width="2"/>
+  <!-- Tube -->
+  <g transform="rotate(-24 300 175)">
+    <rect x="165" y="140" width="275" height="58" rx="6" fill="url(#tube)"/>
+    <rect x="415" y="136" width="38" height="66" rx="4" fill="url(#brass)"/>
+    <rect x="150" y="148" width="22" height="42" rx="3" fill="#252d3d"/>
+    <rect x="130" y="156" width="24" height="26" rx="2" fill="url(#brass)"/>
+    <rect x="230" y="114" width="65" height="14" rx="4" fill="#2b3345"/>
+    <line x1="262" y1="128" x2="262" y2="142" stroke="#d49b54" stroke-width="4"/>
+  </g>
+</svg>
